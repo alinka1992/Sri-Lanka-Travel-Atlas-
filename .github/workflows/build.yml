@@ -1,0 +1,28 @@
+name: Build and verify travel atlas
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install requests pillow playwright
+      - run: playwright install --with-deps chromium
+      - run: python scripts/build.py
+      - run: python scripts/qa.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: atlas-preview
+          path: |
+            dist/
+            screenshots/
+          if-no-files-found: warn
