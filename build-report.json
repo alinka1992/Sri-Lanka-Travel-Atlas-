@@ -1,0 +1,14 @@
+{
+  "points": 39,
+  "links": 63,
+  "data_sha256": "034e857e828c8c0ab287a7e14b9d4b8b36bc0c0acbd209eb1a023c3d1c30cf51",
+  "photos": 39,
+  "photo_errors": [],
+  "rail_features": 15,
+  "road_features": 42,
+  "geo_sources": {
+    "road": "Natural Earth 1:10m (generalized, historical infrastructure)",
+    "rail": "Natural Earth 1:10m (generalized, historical infrastructure)"
+  },
+  "coast_vertices": 571
+}

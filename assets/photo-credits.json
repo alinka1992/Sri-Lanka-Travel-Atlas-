@@ -1,0 +1,353 @@
+{
+  "air": {
+    "url": "assets/air.webp",
+    "source": "https://commons.wikimedia.org/wiki/File:22_boeing_772_app_cmb.jpg",
+    "author": "Dilubaba",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "file": "File:22 boeing 772 app cmb.jpg",
+    "modifications": "Resized and converted to WebP"
+  },
+  "vey": {
+    "url": "assets/vey.webp",
+    "source": "https://commons.wikimedia.org/wiki/File:UG-LK_Photowalk_-_2018-03-24_-_Veyangoda_Railway_Station_(1).jpg",
+    "author": "Rehman Abubakr",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "file": "File:UG-LK Photowalk - 2018-03-24 - Veyangoda Railway Station (1).jpg",
+    "modifications": "Resized and converted to WebP"
+  },
+  "anu": {
+    "url": "assets/anu.webp",
+    "source": "https://commons.wikimedia.org/wiki/File:Ruwanweli_Maha_Saaya.jpg",
+    "author": "Thisaru Tharuka",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "file": "File:Ruwanweli Maha Saaya.jpg",
+    "modifications": "Resized and converted to WebP"
+  },
+  "mih": {
+    "url": "assets/mih.webp",
+    "source": "https://commons.wikimedia.org/wiki/File:Mihintale_Rock.jpg",
+    "author": "Dennis Sylvester Hurd",
+    "license": "CC0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "file": "File:Mihintale Rock.jpg",
+    "modifications": "Resized and converted to WebP"
+  },
+  "hab": {
+    "url": "assets/hab.webp",
+    "source": "https://commons.wikimedia.org/wiki/File:Habarana_statue_02.JPG",
+    "author": "Cherubino",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "file": "File:Habarana statue 02.JPG",
+    "modifications": "Resized and converted to WebP"
+  },
+  "rit": {
+    "url": "assets/rit.webp",
+    "source": "https://commons.wikimedia.org/wiki/File:Ritigala_path.jpg",
+    "author": "Jan deno",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "file": "File:Ritigala path.jpg",
+    "modifications": "Resized and converted to WebP"
+  },
+  "sig": {
+    "url": "assets/sig.webp",
+    "source": "https://commons.wikimedia.org/wiki/File:Sigiriya_(141688197).jpeg",
+    "author": "Wrobell",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "file": "File:Sigiriya (141688197).jpeg",
+    "modifications": "Resized and converted to WebP"
+  },
+  "pid": {
+    "url": "assets/pid.webp",
+    "source": "https://commons.wikimedia.org/wiki/File:Sigiriya_view_from_Pidurangala.jpg",
+    "author": "Nipuna Gamage",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "file": "File:Sigiriya view from Pidurangala.jpg",
+    "modifications": "Resized and converted to WebP"
+  },
+  "min": {
+    "url": "assets/min.webp",
+    "source": "https://commons.wikimedia.org/wiki/File:Elephants_at_Minneriya.jpg",
+    "author": "shalithasuranga",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "file": "File:Elephants at Minneriya.jpg",
+    "modifications": "Resized and converted to WebP"
+  },
+  "pol": {
+    "url": "assets/pol.webp",
+    "source": "https://commons.wikimedia.org/wiki/File:Polonnaruwa_Vatadage_Sri_Lanka.jpg",
+    "author": "Philip Nalangan",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "file": "File:Polonnaruwa Vatadage Sri Lanka.jpg",
+    "modifications": "Resized and converted to WebP"
+  },
+  "dam": {
+    "url": "assets/dam.webp",
+    "source": "https://commons.wikimedia.org/wiki/File:Dhambulla_Cave_Interior_9.JPG",
+    "author": "",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "file": "File:Dhambulla Cave Interior 9.JPG",
+    "modifications": "Resized and converted to WebP"
+  },
+  "kan": {
+    "url": "assets/kan.webp",
+    "source": "https://commons.wikimedia.org/wiki/File:Temple_of_the_Tooth,_Sitting_Buddha_statues.-_Kandy.jpg",
+    "author": "Pierre André Leclercq",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "file": "File:Temple of the Tooth, Sitting Buddha statues.- Kandy.jpg",
+    "modifications": "Resized and converted to WebP"
+  },
+  "bot": {
+    "url": "assets/bot.webp",
+    "source": "https://commons.wikimedia.org/wiki/File:Botanical_Garden_of_Peradeniya_03.jpg",
+    "author": "Bernard Gagnon",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "file": "File:Botanical Garden of Peradeniya 03.jpg",
+    "modifications": "Resized and converted to WebP"
+  },
+  "ram": {
+    "url": "assets/ram.webp",
+    "source": "https://commons.wikimedia.org/wiki/File:Ramboda_Falls,_Central_Province,_Sri_Lanka,_20260202_1048_8248.jpg",
+    "author": "Jakub Hałun",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+    "file": "File:Ramboda Falls, Central Province, Sri Lanka, 20260202 1048 8248.jpg",
+    "modifications": "Resized and converted to WebP"
+  },
+  "nuw": {
+    "url": "assets/nuw.webp",
+    "source": "https://commons.wikimedia.org/wiki/File:NuwaraEliya_from_top.jpg",
+    "author": "Abdul malik77",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "file": "File:NuwaraEliya from top.jpg",
+    "modifications": "Resized and converted to WebP"
+  },
+  "tea": {
+    "url": "assets/tea.webp",
+    "source": "https://commons.wikimedia.org/wiki/File:A_log.jpg",
+    "author": "Keshani Kaveesha",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "file": "File:A log.jpg",
+    "modifications": "Resized and converted to WebP"
+  },
+  "nan": {
+    "url": "assets/nan.webp",
+    "source": "https://commons.wikimedia.org/wiki/File:Nanu_Oya.-_dans_la_Gare_(Sri_Lanka)_(5).jpg",
+    "author": "PIERRE ANDRE LECLERCQ",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "file": "File:Nanu Oya.- dans la Gare (Sri Lanka) (5).jpg",
+    "modifications": "Resized and converted to WebP"
+  },
+  "hor": {
+    "url": "assets/hor.webp",
+    "source": "https://commons.wikimedia.org/wiki/File:Srilankamountainforest.jpg",
+    "author": "Faslan at en.wikipedia",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+    "file": "File:Srilankamountainforest.jpg",
+    "modifications": "Resized and converted to WebP"
+  },
+  "ohi": {
+    "url": "assets/ohi.webp",
+    "source": "https://commons.wikimedia.org/wiki/File:Ohiya_train_station.jpg",
+    "author": "Venushka Fonseka",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "file": "File:Ohiya train station.jpg",
+    "modifications": "Resized and converted to WebP"
+  },
+  "hap": {
+    "url": "assets/hap.webp",
+    "source": "https://commons.wikimedia.org/wiki/File:Haputale_town_01_640.jpg",
+    "author": "Kapidis (talk).\n\nThe original uploader was Kapidis at English Wikipedia.",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "file": "File:Haputale town 01 640.jpg",
+    "modifications": "Resized and converted to WebP"
+  },
+  "lip": {
+    "url": "assets/lip.webp",
+    "source": "https://commons.wikimedia.org/wiki/File:Lipton-seat_Sri_Lanka.jpg",
+    "author": "AriyaHetti",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "file": "File:Lipton-seat Sri Lanka.jpg",
+    "modifications": "Resized and converted to WebP"
+  },
+  "ell": {
+    "url": "assets/ell.webp",
+    "source": "https://commons.wikimedia.org/wiki/File:The_Ella_Gap_view_towards_the_South_Coast,_Sri_Lanka.jpg",
+    "author": "Bleuchoi from Sussex, UK",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "file": "File:The Ella Gap view towards the South Coast, Sri Lanka.jpg",
+    "modifications": "Resized and converted to WebP"
+  },
+  "bri": {
+    "url": "assets/bri.webp",
+    "source": "https://commons.wikimedia.org/wiki/File:The_nine_arch.jpg",
+    "author": "Malake100",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "file": "File:The nine arch.jpg",
+    "modifications": "Resized and converted to WebP"
+  },
+  "lit": {
+    "url": "assets/lit.webp",
+    "source": "https://commons.wikimedia.org/wiki/File:Mini_Adam%E2%80%99s_peak_(18).jpg",
+    "author": "Pierre André Leclercq",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "file": "File:Mini Adam’s peak (18).jpg",
+    "modifications": "Resized and converted to WebP"
+  },
+  "rav": {
+    "url": "assets/rav.webp",
+    "source": "https://commons.wikimedia.org/wiki/File:Ravana_falls.jpg",
+    "author": "Pamuditha2000",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "file": "File:Ravana falls.jpg",
+    "modifications": "Resized and converted to WebP"
+  },
+  "dem": {
+    "url": "assets/dem.webp",
+    "source": "https://commons.wikimedia.org/wiki/File:Train_approaches_Demodara_railway_station.jpg",
+    "author": "AntanO",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "file": "File:Train approaches Demodara railway station.jpg",
+    "modifications": "Resized and converted to WebP"
+  },
+  "uda": {
+    "url": "assets/uda.webp",
+    "source": "https://commons.wikimedia.org/wiki/File:Udawalawe_Elephants_Sri_Lanka.jpg",
+    "author": "Sanduweragoda",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "file": "File:Udawalawe Elephants Sri Lanka.jpg",
+    "modifications": "Resized and converted to WebP"
+  },
+  "yal": {
+    "url": "assets/yal.webp",
+    "source": "https://commons.wikimedia.org/wiki/File:Leopard_in_the_Yala_National_Park.jpg",
+    "author": "Manelka Jayasundara",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "file": "File:Leopard in the Yala National Park.jpg",
+    "modifications": "Resized and converted to WebP"
+  },
+  "hir": {
+    "url": "assets/hir.webp",
+    "source": "https://commons.wikimedia.org/wiki/File:Beach_sri_lanka.jpg",
+    "author": "Konradr",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "file": "File:Beach sri lanka.jpg",
+    "modifications": "Resized and converted to WebP"
+  },
+  "mir": {
+    "url": "assets/mir.webp",
+    "source": "https://commons.wikimedia.org/wiki/File:Mirissa-Plage_(3).jpg",
+    "author": "Ji-Elle",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "file": "File:Mirissa-Plage (3).jpg",
+    "modifications": "Resized and converted to WebP"
+  },
+  "wh": {
+    "url": "assets/wh.webp",
+    "source": "https://commons.wikimedia.org/wiki/File:Mirissa_Fisheries_Harbor,_Sri_Lanka_by_Achini_Jayawardana.jpg",
+    "author": "Achini Jayawrdana",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "file": "File:Mirissa Fisheries Harbor, Sri Lanka by Achini Jayawardana.jpg",
+    "modifications": "Resized and converted to WebP"
+  },
+  "wel": {
+    "url": "assets/wel.webp",
+    "source": "https://commons.wikimedia.org/wiki/File:Weligama_Beach_in_Sri_Lanka.jpg",
+    "author": "Honeplus",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "file": "File:Weligama Beach in Sri Lanka.jpg",
+    "modifications": "Resized and converted to WebP"
+  },
+  "una": {
+    "url": "assets/una.webp",
+    "source": "https://commons.wikimedia.org/wiki/File:Unawatuna.jpg",
+    "author": "Bernard Gagnon",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "file": "File:Unawatuna.jpg",
+    "modifications": "Resized and converted to WebP"
+  },
+  "gal": {
+    "url": "assets/gal.webp",
+    "source": "https://commons.wikimedia.org/wiki/File:Galle_Fort.jpg",
+    "author": "Rovin Shanila",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "file": "File:Galle Fort.jpg",
+    "modifications": "Resized and converted to WebP"
+  },
+  "hik": {
+    "url": "assets/hik.webp",
+    "source": "https://commons.wikimedia.org/wiki/File:Hikkaduwa3.JPG",
+    "author": "Astronomyinertia",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "file": "File:Hikkaduwa3.JPG",
+    "modifications": "Resized and converted to WebP"
+  },
+  "ben": {
+    "url": "assets/ben.webp",
+    "source": "https://commons.wikimedia.org/wiki/File:Sri_Lanka,_Bentota,_beach_(2).JPG",
+    "author": "Vincent van Zeijst",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "file": "File:Sri Lanka, Bentota, beach (2).JPG",
+    "modifications": "Resized and converted to WebP"
+  },
+  "col": {
+    "url": "assets/col.webp",
+    "source": "https://commons.wikimedia.org/wiki/File:Colombo_Fort_Railway_Station_4.JPG",
+    "author": "Gobbler",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "file": "File:Colombo Fort Railway Station 4.JPG",
+    "modifications": "Resized and converted to WebP"
+  },
+  "neg": {
+    "url": "assets/neg.webp",
+    "source": "https://commons.wikimedia.org/wiki/File:Negombo_Beach_resort_pool_(Unsplash).jpg",
+    "author": "Recal Media recalmedia",
+    "license": "CC0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "file": "File:Negombo Beach resort pool (Unsplash).jpg",
+    "modifications": "Resized and converted to WebP"
+  },
+  "end": {
+    "url": "assets/air.webp",
+    "source": "https://commons.wikimedia.org/wiki/File:22_boeing_772_app_cmb.jpg",
+    "author": "Dilubaba",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "file": "File:22 boeing 772 app cmb.jpg",
+    "modifications": "Resized and converted to WebP"
+  }
+}
