@@ -19,7 +19,7 @@ def get(url,params=None):
             time.sleep(2**i)
 wiki='https://en.wikipedia.org/w/api.php'
 commons='https://commons.wikimedia.org/w/api.php'
-known={'pol':'File:Vatadage Polonnaruwa 1.jpg','dam':'File:Dhambulla Cave Interior 9.JPG','rit':'File:Ritigala path.jpg','bri':'File:The nine arch.jpg','ohi':'File:Ohiya train station.jpg','lip':'File:Lipton-seat Sri Lanka.jpg'}
+known={"pol":"File:Polonnaruwa Vatadage Sri Lanka.jpg","dam":"File:Dhambulla Cave Interior 9.JPG","rit":"File:Ritigala path.jpg","bri":"File:The nine arch.jpg","ohi":"File:Ohiya train station.jpg","lip":"File:Lipton-seat Sri Lanka.jpg","tea":"File:A log.jpg","hir":"File:Beach sri lanka.jpg","rav":"File:Ravana falls.jpg","min":"File:Elephants at Minneriya.jpg","uda":"File:Udawalawe Elephants Sri Lanka.jpg","pid":"File:Sigiriya view from Pidurangala.jpg","yal":"File:Leopard in the Yala National Park.jpg","ell":"File:The Ella Gap view towards the South Coast, Sri Lanka.jpg","kan":"File:Temple of the Tooth, Sitting Buddha statues.- Kandy.jpg","ram":"File:Ramboda Falls, Central Province, Sri Lanka, 20260202 1048 8248.jpg","lit":"File:Mini Adam’s peak (18).jpg","dem":"File:Train approaches Demodara railway station.jpg","wh":"File:Mirissa Fisheries Harbor, Sri Lanka by Achini Jayawardana.jpg"}
 photos={};errors=[]
 def plain(v):return html.unescape(re.sub(r'<[^>]+>','',v or '')).strip()
 def photo(p):
@@ -59,34 +59,83 @@ for p in data['p']:
     except Exception as exc:errors.append(p['id']+': '+str(exc));print('PHOTO FAILED',errors[-1],flush=True)
     time.sleep(.25)
 (assets/'photo-credits.json').write_text(json.dumps(photos,ensure_ascii=False,indent=2))
-# Regional OSM extract, no large live Overpass query.
-subprocess.run([sys.executable,'-m','pip','install','pyshp'],check=True)
+# Geographic geometry. Try small OSM requests, then Natural Earth 1:10m.
+subprocess.run([sys.executable,'-m','pip','install','pyshp','shapely'],check=True)
 import shapefile
-url='https://download.geofabrik.de/asia/sri-lanka-latest-free.shp.zip'
-archive=root/'sri-lanka-shapes.zip'
-with s.get(url,stream=True,timeout=(30,180)) as res:
-    res.raise_for_status()
-    with archive.open('wb') as f:
-        for chunk in res.iter_content(1024*1024):f.write(chunk)
+from shapely.geometry import shape, LineString, box
+ne='https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/10m_cultural/'
+def ne_reader(name,records=False):
+    kwargs={'shp':io.BytesIO(get(ne+name+'.shp').content)}
+    if records:
+        kwargs['dbf']=io.BytesIO(get(ne+name+'.dbf').content)
+    return shapefile.Reader(**kwargs,encoding='utf-8')
+countries=ne_reader('ne_10m_admin_0_countries',True)
+country=None
+for sr in countries.iterShapeRecords():
+    d=sr.record.as_dict()
+    if d.get('ADM0_A3')=='LKA' or d.get('ADMIN')=='Sri Lanka':
+        country=shape(sr.shape.__geo_interface__)
+        break
+if country is None:raise RuntimeError('No Natural Earth Sri Lanka polygon')
+if not country.is_valid:country=country.buffer(0)
+country=country.simplify(0.0015,preserve_topology=True)
+island_shapes=list(country.geoms) if country.geom_type=='MultiPolygon' else [country]
+shore=[[[round(x,5),round(y,5)] for x,y in p.exterior.coords] for p in island_shapes]
+(assets/'coastline.json').write_text(json.dumps(shore,separators=(',',':')))
+print('COAST',sum(map(len,shore)),flush=True)
+clip=country.buffer(.012)
 geo=[]
-with zipfile.ZipFile(archive) as z:
-    for kind,layer in [('road','gis_osm_roads_free_1'),('rail','gis_osm_railways_free_1')]:
-        names=[n for n in z.namelist() if n.endswith(layer+'.shp')]
-        if len(names)!=1:raise ValueError('Missing layer '+layer)
-        stem=names[0][:-4]
-        reader=shapefile.Reader(shp=io.BytesIO(z.read(stem+'.shp')),shx=io.BytesIO(z.read(stem+'.shx')),dbf=io.BytesIO(z.read(stem+'.dbf')),encoding='utf-8')
-        for sr in reader.iterShapeRecords():
-            rec=sr.record.as_dict()
-            if kind=='road' and rec.get('fclass') not in ('motorway','motorway_link','trunk','trunk_link','primary','primary_link'):continue
-            if kind=='rail' and rec.get('fclass') not in ('rail','light_rail','narrow_gauge'):continue
-            sh=sr.shape
-            starts=list(sh.parts)+[len(sh.points)]
-            for a,b in zip(starts,starts[1:]):
-                pts=[[round(x,5),round(y,5)] for x,y in sh.points[a:b]]
-                if len(pts)>1:geo.append(dict(id=rec.get('osm_id',''),kind=kind,name=rec.get('name') or rec.get('ref') or '',points=pts))
-        print('GEO',kind,sum(x['kind']==kind for x in geo),flush=True)
-archive.unlink()
-if not any(x['kind']=='rail' for x in geo) or not any(x['kind']=='road' for x in geo):raise RuntimeError('No validated network data; do not deploy')
+geo_sources={}
+def add_geometry(kind,coords,source,name='',ident=''):
+    if len(coords)<2:return
+    g=LineString(coords).intersection(clip)
+    if g.is_empty:return
+    for part in (list(g.geoms) if hasattr(g,'geoms') else [g]):
+        if part.geom_type!='LineString':continue
+        pts=[[round(x,5),round(y,5)] for x,y in part.simplify(.0004 if kind=='road' else .00015).coords]
+        if len(pts)>1:geo.append(dict(id=ident,kind=kind,name=name,source=source,points=pts))
+def get_osm(kind):
+    selector='["railway"~"^(rail|light_rail|narrow_gauge)$"]' if kind=='rail' else '["highway"~"^(motorway|trunk|primary)$"]'
+    # Four small bounded requests rather than a single large combined query.
+    pieces=[]
+    for south,north in [(5.85,7.85),(7.85,9.95)]:
+        q=f'[out:json][timeout:35];way{selector}({south},79.55,{north},82);out geom;'
+        got=None
+        for endpoint in ['https://overpass-api.de/api/interpreter','https://overpass.kumi.systems/api/interpreter']:
+            try:
+                res=s.get(endpoint,params={'data':q},timeout=45);res.raise_for_status()
+                got=res.json().get('elements',[])
+                if len(got)>0:break
+            except Exception as exc:print('OSM endpoint failed',kind,str(exc),flush=True);got=None
+        if not got:return False
+        pieces.extend(got)
+    seen=set()
+    for w in pieces:
+        if w['id'] in seen:continue
+        seen.add(w['id'])
+        tags=w.get('tags',{})
+        add_geometry(kind,[(n['lon'],n['lat']) for n in w.get('geometry',[])],'OpenStreetMap',tags.get('name:en',tags.get('name',tags.get('ref',''))),w['id'])
+    return len(seen)>10
+def get_natural(kind,name):
+    reader=ne_reader(name)
+    count=0
+    for sh in reader.iterShapes():
+        if not sh.bbox:continue
+        west,south,east,north=sh.bbox
+        if east<79.5 or west>82 or north<5.85 or south>9.95:continue
+        starts=list(sh.parts)+[len(sh.points)]
+        for a,b in zip(starts,starts[1:]):
+            add_geometry(kind,sh.points[a:b],'Natural Earth',ident=str(count))
+        count+=1
+# Natural Earth provides real generalized transport geometry, not current services.
+# OSM may be unavailable in the runner. Prefer the smaller reproducible archive
+# when the source has already failed multiple times.
+for kind,layer in [('road','ne_10m_roads'),('rail','ne_10m_railroads')]:
+    get_natural(kind,layer)
+    geo_sources[kind]='Natural Earth 1:10m (generalized, historical infrastructure)'
+    count=sum(x['kind']==kind for x in geo)
+    print('GEO',kind,count,geo_sources[kind],flush=True)
+    if count<3:raise RuntimeError('Missing actual '+kind+' geometry')
 (assets/'network.json').write_text(json.dumps(geo,ensure_ascii=False,separators=(',',':')))
 h=src
 h=re.sub(r'<link rel="preconnect"[^>]+>|<link rel="stylesheet" href="https://fonts.googleapis.com[^>]+>','',h)
@@ -97,16 +146,35 @@ h=h.replace('Схема связей · нажми на линию, чтобы �
 h=h.replace('Фото загружаются из внешних источников, в том числе Wikimedia/Wikipedia; для загрузки нужен интернет. Если фотография недоступна, есть ссылка на фотогалерею.','Фотографии хранятся локально. Авторство и лицензии указаны в карточках и реестре фотографий. Геометрия транспортной сети: © OpenStreetMap contributors, ODbL 1.0.')
 pjs=json.dumps(photos,ensure_ascii=False).replace('</','<\\/')
 gjs=json.dumps(geo,ensure_ascii=False,separators=(',',':')).replace('</','<\\/')
+sjs=json.dumps(shore,separators=(',',':'))
 start=h.index('const cache={};const promises={};');end=h.index('function renderCatalog()',start)
-h=h[:start]+'''const LOCAL_PHOTOS=PHOTOS_JSON, GEO=GEO_JSON;
+h=h[:start]+'''const LOCAL_PHOTOS=PHOTOS_JSON, GEO=GEO_JSON, SHORE=SHORE_JSON;
 function photoHTML(p){let x=LOCAL_PHOTOS[p.id];return x?'<figure class="photo"><button class="photo-open" onclick="openLocalPhoto(\\''+p.id+'\\')" aria-label="Увеличить фото"><img loading="lazy" decoding="async" alt="'+esc(p.n)+'" src="'+esc(x.url)+'"></button><span class="tag">'+esc(p.cat)+'</span><figcaption><a href="'+esc(x.source)+'" target="_blank" rel="noopener">'+esc(x.author)+' · '+esc(x.license)+'</a></figcaption></figure>':'<p class="photo-error">Фото не получено; требуется проверка.</p>'}
 function openLocalPhoto(id){let p=by[id],x=LOCAL_PHOTOS[id];$('modalImg').src=x.url;$('modalImg').alt=p.n;$('modalTitle').textContent=p.n+' · '+x.author+' · '+x.license;$('modalSource').href=x.source;$('modal').showModal()}
 function observePhotos(){}
 function localNetwork(){return GEO.filter(w=>w.kind==='rail'?$('layerRail').checked:$('layerRoad').checked).map(w=>'<polyline points="'+w.points.map(([x,y])=>sx(x)+','+sy(y)).join(' ')+'" fill="none" stroke="'+(w.kind==='rail'?'#14604a':'#c89668')+'" stroke-width="'+(w.kind==='rail'?2.2:.8)+'" opacity="'+(w.kind==='rail'?.9:.55)+'" vector-effect="non-scaling-stroke"><title>'+esc(w.name|| (w.kind==='rail'?'Железнодорожная инфраструктура':'Автомобильная дорога'))+'</title></polyline>').join('')}
-'''.replace('PHOTOS_JSON',pjs).replace('GEO_JSON',gjs)+h[end:]
+'''.replace('PHOTOS_JSON',pjs).replace('GEO_JSON',gjs).replace('SHORE_JSON',sjs)+h[end:]
 needle='ШРИ-ЛАНКА</text>'+chr(36)+'{lines}'
 assert needle in h
 h=h.replace(needle,'ШРИ-ЛАНКА</text>'+chr(36)+'{localNetwork()}'+chr(36)+'{lines}')
+# Actual higher-resolution shore replaces only the rendered outline, not DATA.
+h=h.replace('const outline=DATA.outline.map(([x,y])=>sx(x)+\',\'+sy(y)).join(\' \');','const outline=SHORE.map(r=>r.map(([x,y])=>sx(x)+\',\'+sy(y)).join(\' \'));')
+h=h.replace('<polygon points="'+chr(36)+'{outline}" fill="#f2f0de" stroke="#9fae96" stroke-width="2"/>',chr(36)+'{outline.map(p=>\'<polygon points="\'+p+\'" fill="#f2f0de" stroke="#9fae96" stroke-width=".8"/>\').join(\'\')}')
+# Remove old external tile code; leave an explicit external navigation link.
+h=h.replace('Координаты ориентировочные, контур Natural Earth. Кнопка «Подробная карта OSM» загружает картографическую подложку OpenStreetMap при наличии интернета.','Координаты ориентировочные. Береговая линия и основные дороги и железнодорожные пути: Natural Earth 1:10m, обобщённая картография, не текущая навигационная сеть. Отдельная ссылка открывает OpenStreetMap.')
+h=h.replace('В режиме OSM отдельный слой OpenRailwayMap показывает географию рельсов, включая инфраструктуру без гарантии действующего пассажирского сообщения.','Наличие рельсов на карте не гарантирует действующее пассажирское сообщение. Статус поездов приведён в исходной транспортной справке.')
+h=h.replace('Реальная сеть OSM — сплошные линии.','Географические линии Natural Earth (обобщённые) — сплошные.')
+h=h.replace('Геометрия транспортной сети: © OpenStreetMap contributors, ODbL 1.0.','Геометрия транспортной сети: Natural Earth, public domain.')
+h=h.replace('© OpenStreetMap contributors · ODbL 1.0','OpenStreetMap — внешняя карта').replace('Все связи</label>','Плановые связи</label>')
+h=h.replace('Поезда</label>','Рельсы (инфраструктура)</label>').replace('Дороги</label>','Основные дороги</label>')
+h=h.replace('Поезд возможен</span>','Поезд возможен (схема)</span>').replace('Авто/автобус</span>','Авто/автобус (схема)</span>')
+h=h.replace('Зелёные линии — участки с возможным поездом, оранжевые — дорога.','Сплошные линии показывают обобщённую географию инфраструктуры; пунктир — варианты переездов.')
+h=h.replace('stroke-width="4" class="','stroke-width="3" stroke-opacity=".85" stroke-dasharray="6 4" class="')
+h=h.replace(chr(36)+"{s.e[8]?'stroke-dasharray=\"8 4\"':''}",'')
+h=h.replace("function focusPlace(id){active=id;renderMap();renderDetail();if(innerWidth<950)","function focusPlace(id){active=id;if(document.body.classList.contains('map-expanded'))expandMap();renderMap();renderDetail();if(innerWidth<950)")
+h=h.replace('id="heroPhoto" alt="Синий поезд на Девятиарочном мосту в Элле среди тропических гор"','id="heroPhoto" alt="Девятиарочный мост в Элле"')
+h=h.replace('Фото ↗</a></figcaption>',html.escape(photos.get('bri',{}).get('author','Wikimedia Commons'))+' · '+html.escape(photos.get('bri',{}).get('license',''))+' ↗</a></figcaption>',1)
+
 h=h.replace('id="layerAll" type="checkbox" checked','id="layerAll" type="checkbox"')
 h=h.replace(' Все связи</label>',' Схема всех связей</label>').replace(' Мой маршрут</label>',' Мой маршрут (схема)</label>')
 h=h.replace('<footer>','<footer><a href="assets/photo-credits.json">Авторство фотографий</a> · <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors · ODbL 1.0</a><br>')
@@ -115,5 +183,5 @@ h=h.replace('</style></head>',css+'</style></head>')
 assert re.search(r'const DATA=(.*?);const P=DATA\.p',h,re.S)[1]==match[1]
 (out/'index.html').write_text(h,encoding='utf-8')
 (out/'.nojekyll').touch()
-(out/'build-report.json').write_text(json.dumps({'points':39,'links':63,'data_sha256':hashlib.sha256(match[1].encode()).hexdigest(),'photos':len(photos),'photo_errors':errors,'rail_features':sum(x['kind']=='rail' for x in geo),'road_features':sum(x['kind']=='road' for x in geo)},ensure_ascii=False,indent=2))
+(out/'build-report.json').write_text(json.dumps({'points':39,'links':63,'data_sha256':hashlib.sha256(match[1].encode()).hexdigest(),'photos':len(photos),'photo_errors':errors,'rail_features':sum(x['kind']=='rail' for x in geo),'road_features':sum(x['kind']=='road' for x in geo),'geo_sources':geo_sources,'coast_vertices':sum(map(len,shore))},ensure_ascii=False,indent=2))
 if errors:raise RuntimeError('Some photographs are missing: build is not ready for deployment')
