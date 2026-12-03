@@ -30,7 +30,11 @@ def photo(p):
     j=get(commons,{'action':'query','list':'search','srnamespace':6,'srsearch':q,'srlimit':20,'format':'json'}).json()
     for result in j.get('query',{}).get('search',[]):
         title=result['title']
-        if not re.search(r'\.(jpg|jpeg|png|webp)
+        if not title.lower().endswith(('.jpg','.jpeg','.png','.webp')):continue
+        try:return photo_candidate(p,title)
+        except Exception as exc:print('Candidate rejected:',title,str(exc),flush=True)
+    raise ValueError('No suitable photo found for '+q)
+def photo_candidate(p,explicit=None):
     title=explicit or known.get(p['id'])
     if not title:
         j=get(wiki,{'action':'query','prop':'pageimages','piprop':'name','redirects':1,'titles':p['en'],'format':'json'}).json()
