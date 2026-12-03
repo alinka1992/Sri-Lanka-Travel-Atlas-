@@ -1,0 +1,88 @@
+name: Publish verified travel atlas
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'site/**'
+      - '.github/workflows/publish.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+  actions: read
+  pages: write
+  id-token: write
+concurrency:
+  group: atlas-pages
+  cancel-in-progress: false
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: atlas-preview
+          run-id: 47108406962
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: verified-build
+      - run: |
+          cp -a verified-build/dist ./dist
+          cp site/index.html site/credits.html dist/
+          touch dist/.nojekyll
+          python - <<'PY'
+          import hashlib,re,json
+          from pathlib import Path
+          pattern=r'const DATA=(.*?);const P=DATA\.p'
+          old=re.search(pattern,Path('src/atlas-original.html').read_text(),re.S)[1]
+          new=re.search(pattern,Path('dist/index.html').read_text(),re.S)[1]
+          assert old==new
+          assert len(json.loads(new)['p'])==39
+          assert len(json.loads(new)['e'])==63
+          print('Data verified',hashlib.sha256(new.encode()).hexdigest())
+          PY
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install playwright
+      - run: playwright install --with-deps chromium
+      - run: python scripts/qa.py
+      - name: Save tested release to gh-pages branch
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git fetch origin gh-pages || true
+          git worktree add --detach /tmp/atlas-release HEAD
+          cd /tmp/atlas-release
+          if git show-ref --verify --quiet refs/remotes/origin/gh-pages; then
+            git checkout -B gh-pages origin/gh-pages
+            git rm -rf . || true
+          else
+            git checkout --orphan gh-pages
+            git rm -rf .
+          fi
+          cp -a "$GITHUB_WORKSPACE/dist/." .
+          git add -A
+          git diff --cached --quiet || git commit -m "Publish browser-tested atlas with local photos and geometry"
+          git push origin gh-pages
+      - uses: actions/upload-artifact@v4
+        with:
+          name: atlas-release
+          path: |
+            dist/
+            screenshots/
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+  deploy:
+    needs: verify
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/configure-pages@v5
+        with:
+          enablement: true
+      - name: Deploy verified atlas
+        id: deployment
+        uses: actions/deploy-pages@v4
