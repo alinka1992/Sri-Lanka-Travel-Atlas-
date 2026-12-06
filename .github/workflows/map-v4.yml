@@ -1,0 +1,44 @@
+name: Build geographic terrain and verify photo map
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'scripts/terrain_v4.py'
+      - 'scripts/qa_map_v4.py'
+      - '.github/workflows/map-v4.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  map:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          git fetch origin gh-pages
+          git worktree add --detach /tmp/atlas-map origin/gh-pages
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install requests pillow numpy playwright
+      - run: playwright install --with-deps chromium
+      - run: |
+          cd /tmp/atlas-map
+          python "$GITHUB_WORKSPACE/scripts/terrain_v4.py"
+          node --check map-v4.js
+          python "$GITHUB_WORKSPACE/scripts/qa_map_v4.py"
+      - name: Save tested terrain
+        run: |
+          cd /tmp/atlas-map
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/terrain-v4.webp
+          git diff --cached --quiet || git commit -m "Add locally rendered real elevation terrain for photo atlas"
+          git push origin HEAD:gh-pages
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: map-v4-screenshots
+          path: /tmp/atlas-map/map-v4-*.png
+          if-no-files-found: warn
