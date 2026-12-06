@@ -1,0 +1,43 @@
+name: Extend Atlas galleries and test planner v2
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'scripts/gallery_v2.py'
+      - 'scripts/qa_v2.py'
+      - '.github/workflows/atlas-v2.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  galleries:
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          git fetch origin gh-pages
+          git worktree add --detach /tmp/atlas-v2 origin/gh-pages
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install requests pillow playwright
+      - run: playwright install --with-deps chromium
+      - run: |
+          cd /tmp/atlas-v2
+          python "$GITHUB_WORKSPACE/scripts/gallery_v2.py"
+          python "$GITHUB_WORKSPACE/scripts/qa_v2.py"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: atlas-v2
+          path: /tmp/atlas-v2/qa-*.png
+          if-no-files-found: warn
+      - name: Save tested photo gallery assets
+        run: |
+          cd /tmp/atlas-v2
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add gallery-data.js assets/gallery-*.webp assets/gallery-credits.json
+          git diff --cached --quiet || git commit -m "Add licensed location galleries, validated planner v2"
+          git push origin HEAD:gh-pages
