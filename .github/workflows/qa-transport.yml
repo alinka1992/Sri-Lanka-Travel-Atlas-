@@ -1,0 +1,29 @@
+name: Verify transport links and atlas interface
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'scripts/qa_transport.py'
+      - '.github/workflows/qa-transport.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          git fetch origin gh-pages
+          git worktree add --detach /tmp/atlas-route-test origin/gh-pages
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install playwright
+      - run: playwright install --with-deps chromium
+      - run: |
+          cd /tmp/atlas-route-test
+          node --check routing-v3.js
+          node --check planner-v2.js
+          python "$GITHUB_WORKSPACE/scripts/qa_transport.py"
