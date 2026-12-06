@@ -78,4 +78,4 @@ function exportPlan(){let rows=[['День','Место','Осмотр, ч','А�
 function renderAll(){save();renderMap();renderDetail();renderCatalog();renderLegs();renderDays();renderPair()}
 $('from').innerHTML=$('to').innerHTML=P.map(p=>`<option value="${p.id}">${esc(p.n)}</option>`).join('');$('from').value='rit';$('to').value='pol';renderAll();
 if('IntersectionObserver' in window&&!matchMedia('(prefers-reduced-motion: reduce)').matches){const revealObserver=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('in-view');revealObserver.unobserve(entry.target)}}),{threshold:.08});document.querySelectorAll('.sections .panel').forEach(el=>{el.classList.add('reveal');revealObserver.observe(el)})}
-</script><script src="gallery-data.js?v=3"></script><script src="routing-v3.js?v=1"></script><script src="planner-v2.js?v=4"></script></body></html>
+</script><script src="gallery-data.js?v=3"></script><script src="routing-v3.js?v=2"></script><script src="planner-v2.js?v=5"></script></body></html>
